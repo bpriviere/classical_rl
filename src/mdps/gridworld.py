@@ -31,6 +31,16 @@ class Gridworld(MDP):
         info = {}
         return self.state, reward, done, info
 
+    def get_states(self):
+        states = []
+        for x in range(self.grid_size[0]):
+            for y in range(self.grid_size[1]):
+                states.append((x, y))
+        return states
+    
+    def get_actions(self):
+        return [0, 1, 2, 3]
+
     def reset(self):
         self.state = (0, 0)
         return self.state
@@ -52,20 +62,17 @@ class Gridworld(MDP):
         return fig, ax
 
     def plot_trajs(self, trajs, save_path=None):
-        fig, ax = plt.subplots(figsize=(5, 5))
-        ax.set_xlim(-0.5, self.grid_size[0] - 0.5)
-        ax.set_ylim(-0.5, self.grid_size[1] - 0.5)
-        ax.set_xticks(np.arange(-0.5, self.grid_size[0], 1))
-        ax.set_yticks(np.arange(-0.5, self.grid_size[1], 1))
-        ax.grid(True)
-
+        fig, ax = plt.subplots(figsize=(5, 5), ncols=2, nrows=1, squeeze=False)
         for traj in trajs:
             states = np.array([step[0] for step in traj])
-            ax.plot(states[:, 0], states[:, 1], marker='o')
-
-        # Draw goal
-        ax.plot(self.goal_state[0], self.goal_state[1], "gs", markersize=20, label="Goal")
-        ax.set_aspect('equal')
+            ax[0,0].plot(states[:, 0])
+            ax[0,1].plot(states[:, 1])
+        ax[0,0].set_title("X Position over Time")
+        ax[0,0].set_xlabel("Time Step")
+        ax[0,0].set_ylabel("X Position")
+        ax[0,1].set_title("Y Position over Time")
+        ax[0,1].set_xlabel("Time Step")
+        ax[0,1].set_ylabel("Y Position")
         plt.tight_layout()
         if save_path:
             plt.savefig(save_path)

@@ -16,7 +16,7 @@ This repository implements classic reinforcement learning (RL) algorithms for fi
 |   |-- algorithm.py
 |   |-- q_learning.py
 |-- runners/
-|   |-- run_deterministic.py
+|   |-- run_episodic.py
 |-- tests/
     |-- __init__.py
     |-- test_q_learning.py
@@ -32,6 +32,7 @@ This repository implements classic reinforcement learning (RL) algorithms for fi
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+python setup.py
 ```
 If activate fails, try `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process` and rerun. 
 
@@ -40,4 +41,3 @@ If activate fails, try `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope
 ```
 python examples/run_example.py
 ```
-

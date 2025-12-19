@@ -2,9 +2,9 @@
 import algorithms
 import mdps 
 
-def run_deterministic(mdp: mdps.MDP, algorithm: algorithms.Algorithm, num_episodes: int):
-    algorithm.initialize(mdp)
+def run_episodic(mdp: mdps.MDP, algorithm: algorithms.Algorithm, num_episodes: int):
     trajs = []
+    algorithm.initialize(mdp)
     for episode in range(num_episodes):
         state = mdp.reset()
         done = False
